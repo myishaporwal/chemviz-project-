@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+
+# Environment
+env/
+venv/
+
+# Node
+node_modules/
+
+# React build files
+build/
+
+# System
+.DS_Store
+Thumbs.db
