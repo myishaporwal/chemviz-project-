@@ -124,10 +124,7 @@ Provide chemical engineers and operators with a unified platform to:
 
 📹 **Watch the complete demo (2-3 minutes):**
 
-**[Add Your Demo Video Link Here]**
-
-*(Upload your video to YouTube/Loom and paste the link above)*
-
+**[https://drive.google.com/file/d/1MP_Gs2OJKK0u8uY_P7W4bHfF74A1RuUC/view?usp=sharing]**
 * * * * *
 
 🚀 Installation Guide
