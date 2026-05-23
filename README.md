@@ -3,7 +3,6 @@ Chemical Equipment Parameter Visualizer
 
 ### Hybrid Web + Desktop Application
 
-> **Internship Screening Task Submission**\
 > A full-stack hybrid application for visualizing and analyzing chemical equipment parameters through unified Django backend with React web and PyQt5 desktop frontends.
 
 * * * * *
