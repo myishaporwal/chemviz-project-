@@ -18,3 +18,10 @@ build/
 # System
 .DS_Store
 Thumbs.db
+
+# Temporary test & upload files
+sample_equipment_data_*.csv
+invalid.csv
+test.csv
+dirty_test_suite/
+

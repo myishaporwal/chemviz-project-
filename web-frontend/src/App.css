@@ -1,64 +1,42 @@
-/* Overall page styling */
-.app-container {
-  background: #f5f7fa;
-  min-height: 100vh;
-  padding: 30px;
-  font-family: 'Inter', sans-serif;
-}
-
-/* Header */
-.app-header {
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
   text-align: center;
-  margin-bottom: 30px;
 }
 
-.app-header h1 {
-  font-size: 32px;
-  margin: 0;
-  color: #2c3e50;
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-.subtitle {
-  margin-top: 5px;
-  color: #7f8c8d;
-  letter-spacing: 1px;
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* Content layout */
-.content-container {
-  max-width: 900px;
-  margin: auto;
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
 }
 
-/* Card styling */
 .card {
-  background: white;
-  padding: 25px;
-  margin-bottom: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  padding: 2em;
 }
 
-.card h2 {
-  margin-top: 0;
-  font-size: 22px;
-  color: #34495e;
-}
-
-/* Buttons */
-.pdf-btn {
-  width: 100%;
-  padding: 14px;
-  font-size: 18px;
-  background: #4CAF50;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: 0.3s ease;
-}
-
-.pdf-btn:hover {
-  background: #43a047;
+.read-the-docs {
+  color: #888;
 }

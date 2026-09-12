@@ -13,36 +13,59 @@ def upload_csv(request):
     if not file:
         return Response({"error": "No file uploaded"}, status=400)
 
+    if not file.name.endswith('.csv'):
+        return Response({"error": "Only .csv files are supported"}, status=400)
+
     # Save file temporarily
     fs = FileSystemStorage()
     filename = fs.save(file.name, file)
     file_path = fs.path(filename)
 
-    # Read CSV with pandas
-    df = pd.read_csv(file_path)
+    try:
+        df = pd.read_csv(file_path)
 
-    # Create summary
-    summary = {
-        "total_equipment": len(df),
-        "average_flowrate": float(df["Flowrate"].mean()),
-        "average_pressure": float(df["Pressure"].mean()),
-        "average_temperature": float(df["Temperature"].mean()),
-        "type_distribution": df["Type"].value_counts().to_dict()
-    }
+        if df.empty:
+            return Response({"error": "Uploaded CSV file is empty"}, status=400)
 
-    # Save history (keep max 5 entries)
-    DatasetHistory.objects.create(
-        file_name=file.name,
-        summary=summary
-    )
+        required_cols = ["equipment_name", "type", "flowrate", "pressure", "temperature"]
+        df_cols_normalized = [c.strip().lower().replace(" ", "_").replace("-", "_") for c in df.columns]
+        col_map = {norm: orig for norm, orig in zip(df_cols_normalized, df.columns)}
 
-    if DatasetHistory.objects.count() > 5:
-        DatasetHistory.objects.first().delete()
+        missing_cols = [c for c in required_cols if c not in col_map]
+        if missing_cols:
+            return Response({"error": f"Missing required columns: {', '.join(missing_cols)}"}, status=400)
 
-    return Response({
-        "message": "File uploaded successfully",
-        "summary": summary
-    })
+        # Validate numeric columns
+        for num_col in ["flowrate", "pressure", "temperature"]:
+            orig_col = col_map[num_col]
+            df[orig_col] = pd.to_numeric(df[orig_col], errors='coerce')
+            if df[orig_col].isna().any():
+                return Response({"error": f"Column '{orig_col}' contains invalid or missing numeric values"}, status=400)
+
+        # Create summary
+        summary = {
+            "total_equipment": len(df),
+            "average_flowrate": float(df[col_map["flowrate"]].mean()),
+            "average_pressure": float(df[col_map["pressure"]].mean()),
+            "average_temperature": float(df[col_map["temperature"]].mean()),
+            "type_distribution": df[col_map["type"]].value_counts().to_dict()
+        }
+
+        # Save history (keep max 5 entries)
+        DatasetHistory.objects.create(
+            file_name=file.name,
+            summary=summary
+        )
+
+        if DatasetHistory.objects.count() > 5:
+            DatasetHistory.objects.first().delete()
+
+        return Response({
+            "message": "File uploaded successfully",
+            "summary": summary
+        })
+    except Exception as e:
+        return Response({"error": f"Failed to parse CSV file: {str(e)}"}, status=400)
 
 
 @api_view(['GET'])
