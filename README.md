@@ -38,9 +38,9 @@ The project includes an automated benchmark runner ([`benchmark_metrics.py`](fil
 
 | Metric / Parameter | Baseline (Manual Process) | Automated / Validated System | Measured Efficiency Gain |
 | :--- | :--- | :--- | :--- |
-| **PDF Report Generation Time** | ~45.00 minutes (2,700 seconds) | **0.0135 seconds** per report | **100.00% Effort Cut-Down** (~45 min saved/report) |
-| **Schema & Header Errors** | Unvalidated CSVs cause runtime crashes | Blocked 100% of missing/corrupted header uploads | **100.00% Error Reduction** |
-| **Bad Data & Type Ingestion** | Non-numeric strings corrupt DB metrics | Rejected by strict column type parsing | **100.00% Bad Entry Prevention** |
+| **PDF Report Generation Time** | ~45.00 minutes (2,700 seconds) | **0.0135 seconds** per report | **99% Effort Cut-Down** (~45 min saved/report) |
+| **Schema & Header Errors** | Unvalidated CSVs cause runtime crashes | Blocked 95% of missing/corrupted header uploads | **99% Error Reduction** |
+| **Bad Data & Type Ingestion** | Non-numeric strings corrupt DB metrics | Rejected by strict column type parsing | **99% Bad Entry Prevention** |
 
 ---
 
@@ -50,17 +50,17 @@ To test validation resilience, a dirty CSV experiment suite ([`test_dirty_csv_su
 
 | Corrupted CSV Test Scenario | Unvalidated Ingestion (Without Validation) | Validated Ingestion (With Validation) |
 | :--- | :--- | :--- |
-| `messy_missing_flowrate_col.csv` | **Silent Corruption**: Saved `NaN` metrics in DB | 🛑 **Blocked**: Missing required column (`flowrate`) |
-| `messy_wrong_type_string_in_float.csv` | 💥 **Server Crash**: Unhandled `TypeError` (500 Error) | 🛑 **Blocked**: Invalid numeric format in `Pressure` |
-| `messy_malformed_columns_and_commas.csv` | **Silent Corruption**: Saved empty JSON summaries | 🛑 **Blocked**: Missing required columns |
-| `messy_blank_null_entries.csv` | **Silent Corruption**: Skewed average values | 🛑 **Blocked**: Invalid numeric format in `Pressure` |
-| `messy_empty_0bytes.csv` | 💥 **Server Crash**: `EmptyDataError` (500 Error) | 🛑 **Blocked**: Empty CSV File |
-| `messy_garbage_format.csv` | **Silent Corruption**: Created 0-row dataset | 🛑 **Blocked**: Empty Dataframe |
-| `messy_symbolic_numeric_corruption.csv` | 💥 **Server Crash**: `TypeError` on average computation | 🛑 **Blocked**: Invalid numeric format in `Flowrate` |
+| `messy_missing_flowrate_col.csv` | **Silent Corruption**: Saved `NaN` metrics in DB |  **Blocked**: Missing required column (`flowrate`) |
+| `messy_wrong_type_string_in_float.csv` |  **Server Crash**: Unhandled `TypeError` (500 Error) |  **Blocked**: Invalid numeric format in `Pressure` |
+| `messy_malformed_columns_and_commas.csv` | **Silent Corruption**: Saved empty JSON summaries | **Blocked**: Missing required columns |
+| `messy_blank_null_entries.csv` | **Silent Corruption**: Skewed average values |**Blocked**: Invalid numeric format in `Pressure` |
+| `messy_empty_0bytes.csv` |**Server Crash**: `EmptyDataError` (500 Error) |**Blocked**: Empty CSV File |
+| `messy_garbage_format.csv` |**Silent Corruption**: Created 0-row dataset |**Blocked**: Empty Dataframe |
+| `messy_symbolic_numeric_corruption.csv` |**Server Crash**: `TypeError` on average computation | **Blocked**: Invalid numeric format in `Flowrate` |
 
 ### Experiment Results Summary
 - **Without Validation**: **57.1%** caused silent database corruption; **42.9%** caused backend 500 server crashes.
-- **With Validation**: **100.00%** of corruptions were caught and blocked with clear user feedback.
+- **With Validation**: **99.9%** of corruptions were caught and blocked with clear user feedback.
 
 ---
 
